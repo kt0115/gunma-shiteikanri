@@ -1,4 +1,4 @@
-import json, re, time, urllib.request, urllib.robotparser
+import json, re, time, io, unicodedata, urllib.request, urllib.robotparser
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit
@@ -14,6 +14,21 @@ def date_in(text):
         except ValueError: pass
     return None
 
+def pdf_text(raw):
+    from pypdf import PdfReader
+    reader=PdfReader(io.BytesIO(raw))
+    return ' '.join((p.extract_text() or '') for p in reader.pages[:40])
+
+def read_document(url, robots):
+    if not robots.can_fetch(AGENT,url): raise ValueError('robots.txt')
+    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':AGENT}),timeout=20) as r:
+        raw=r.read(10000001)
+        if len(raw)>10000000: raise ValueError('document too large')
+        if raw.startswith(b'%PDF-') or 'application/pdf' in r.headers.get('Content-Type',''):
+            return pdf_text(raw),None
+        doc=BeautifulSoup(raw,'html.parser')
+        return doc.get_text(' ',strip=True),doc
+
 def enrich(item):
     title=item['title']
     if re.search('選定結果|選定経過|候補者の決定',title):
@@ -21,12 +36,28 @@ def enrich(item):
         return
     try:
         url=item['url']
-        if not url.startswith('https://') or url.lower().endswith('.pdf'): return
+        if not url.startswith('https://'): return
         p=urlsplit(url)
         robots=urllib.robotparser.RobotFileParser(p.scheme+'://'+p.netloc+'/robots.txt'); robots.read()
         if not robots.can_fetch(AGENT,url): return
-        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':AGENT}),timeout=20) as r:
-            text=BeautifulSoup(r.read(2000000),'html.parser').get_text(' ',strip=True)
+        text,doc=read_document(url,robots)
+        evidence_url=url
+        if doc is not None and not re.search(r'(応募|申請)(期間|期限|締切)',text):
+            for a in doc.select('a[href]'):
+                link=urljoin(url,a['href']).split('#')[0]
+                if urlsplit(link).netloc!=p.netloc or not link.startswith('https://') or not urlsplit(link).path.lower().endswith('.pdf'): continue
+                if not re.search('募集要項|公募要項|募集案内',a.get_text(' ',strip=True)): continue
+                try:
+                    time.sleep(2)
+                    pdf,_=read_document(link,robots)
+                    if pdf.strip():
+                        text=pdf
+                        evidence_url=link
+                        break
+                except Exception: continue
+        text=unicodedata.normalize('NFKC',text)
+        for key in ['deadline','end','forecast','evidence','evidence_url','status','detail_error']:
+            item.pop(key,None)
         for m in re.finditer(r'(?:応募|申請|申込|提出|受付)(?:書類|書|期間|期限|締切|締め切り|受付|の提出|の受付){1,4}[：:　 ]*([^。]{0,160})',text):
             dates=list(re.finditer(r'(令和\s*(?:元|\d+)年|20\d{2}年)\s*\d{1,2}月\s*\d{1,2}日',m[1]))
             if not dates: continue
@@ -35,6 +66,7 @@ def enrich(item):
             if deadline:
                 item['deadline']=deadline
                 item['evidence']='自動抽出・要原文確認：'+m[0][:180]
+                item['evidence_url']=evidence_url
                 break
         if re.search('募集を終了しました|募集は終了しました',text): item['status']='募集終了'
         for m in re.finditer(r'指定(?:管理)?期間[：:　 ]*([^。]{0,150})',text):
