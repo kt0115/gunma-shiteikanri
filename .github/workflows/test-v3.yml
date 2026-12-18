@@ -1,0 +1,57 @@
+name: V3 動作テスト
+on:
+  push:
+    branches: [upgrade-v3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 pypdf
+      - name: Syntax and date tests
+        run: |
+          python -m py_compile collect.py
+          python - <<'PY'
+          from collect import date_in
+          assert date_in('令和9年4月1日')=='2027-04-01'
+          assert date_in('2026年12月18日')=='2026-12-18'
+          assert date_in('令和元年5月1日')=='2019-05-01'
+          assert date_in('令和9年2月30日') is None
+          print('date tests passed')
+          PY
+          python - <<'PY'
+          from bs4 import BeautifulSoup
+          from pathlib import Path
+          doc=BeautifulSoup(Path('docs/index.html').read_text(),'html.parser')
+          Path('/tmp/app.js').write_text('\n'.join(x.get_text() for x in doc.select('script')))
+          PY
+          node --check /tmp/app.js
+      - name: Live municipal collection
+        run: python collect.py
+      - name: Validate feed
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          f=json.loads(Path('docs/feed.json').read_text())
+          expected={x['town'] for x in json.loads(Path('sources.json').read_text())}
+          actual={x['town'] for x in f['sources']}
+          assert len(expected)==36 and expected==actual
+          assert len({x['url'] for x in f['items']})==len(f['items'])
+          print('Municipalities attempted:',len(actual))
+          print('Municipalities with successful source:',len({x['town'] for x in f['sources'] if x['ok']}))
+          print('Notices:',len(f['items']),'New:',len(f.get('new_items',[])))
+          print('Failed sources:',[(x['town'],x.get('error')) for x in f['sources'] if not x['ok']])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-feed
+          path: docs/feed.json

@@ -3,8 +3,16 @@ on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - collect.py
+      - sources.json
+      - docs/index.html
+      - .github/workflows/collect.yml
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 concurrency:
@@ -13,22 +21,64 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install beautifulsoup4
+      - run: pip install beautifulsoup4 pypdf
+      - run: python -m py_compile collect.py
       - run: python collect.py
-      - run: |
+      - name: 公募・締切・満了通知
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from datetime import date, datetime, timezone, timedelta
+          from pathlib import Path
+          f=json.loads(Path('docs/feed.json').read_text())
+          state=Path('notification-state.json')
+          sent=set(json.loads(state.read_text())) if state.exists() else set()
+          today=datetime.now(timezone(timedelta(hours=9))).date()
+          events={}
+          for x in f['items']:
+              closed=x.get('status') in ('選定結果','募集終了') or any(k in x['title'] for k in ('選定結果','選定経過','候補者の決定'))
+              def add(kind, stamp):
+                  key=x['url']+'|'+kind+'|'+stamp
+                  if key not in sent: events[key]=kind+'：'+x['town']+' '+x['title']+' '+x['url']
+              deadline=None
+              try: deadline=date.fromisoformat(x.get('deadline') or '')
+              except ValueError: pass
+              if not closed and x.get('first_seen','')[:10]==today.isoformat() and (deadline is None or deadline>=today):
+                  add('新着公募候補',x.get('first_seen',''))
+              if deadline and not closed:
+                  remaining=(deadline-today).days
+                  if remaining in (30,7,1): add('応募締切まで'+str(remaining)+'日（要確認）',deadline.isoformat())
+              try:
+                  end=date.fromisoformat(x.get('end') or '')
+                  if (end-today).days in (180,90,30): add('指定期間満了候補（要確認）',end.isoformat()+'|'+str((end-today).days))
+              except ValueError: pass
+          if events:
+              body='@kt0115 自動抽出した候補です。必ず公式資料をご確認ください。\n\n'+'\n'.join('- '+v for v in events.values())
+              subprocess.run(['gh','issue','create','--title','指定管理者情報 '+today.isoformat(),'--body',body,'--assignee','kt0115'],check=True)
+              sent.update(events)
+          state.write_text(json.dumps(sorted(sent),ensure_ascii=False))
+          PY
+      - if: github.ref == 'refs/heads/main'
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/feed.json
-          git diff --cached --quiet || (git commit -m 'Update public notices' && git push)
+          git add docs/feed.json notification-state.json
+          git diff --cached --quiet || (git commit -m 'Update public notices and notification state' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: collect
     runs-on: ubuntu-latest
     environment:
