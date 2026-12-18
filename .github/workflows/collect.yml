@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 concurrency:
@@ -18,17 +19,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install beautifulsoup4
+      - run: pip install beautifulsoup4 pypdf
+      - run: python -m py_compile collect.py
       - run: python collect.py
-      - run: |
+      - if: github.ref == 'refs/heads/main'
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/feed.json
           git diff --cached --quiet || (git commit -m 'Update public notices' && git push)
+      - name: 新着公募のお知らせ
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          f=json.loads(Path('docs/feed.json').read_text())
+          new=[x for x in f.get('new_items',[]) if x.get('status')!='選定結果' and not x.get('status')=='募集終了']
+          if new:
+              body='自動検出した公募候補です。募集状況・締切は公式資料で確認してください。\n\n'+'\n'.join('- '+x['town']+'：'+x['title']+' '+x['url'] for x in new)
+              subprocess.run(['gh','issue','create','--title','新着指定管理者公募候補 '+f['updated'][:10],'--body',body,'--assignee','kt0115'],check=True)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: collect
     runs-on: ubuntu-latest
     environment:
