@@ -6,6 +6,50 @@ from bs4 import BeautifulSoup
 ROOT=Path(__file__).parent
 OUT=ROOT/'docs'/'feed.json'
 AGENT='GunmaPublicNoticeMonitor/1.0'
+def date_in(text):
+    for m in re.finditer(r'(令和\s*(元|\d+)年|(20\d{2})年)\s*(\d{1,2})月\s*(\d{1,2})日',text):
+        try:
+            year=int(m[3]) if m[3] else 2018+(1 if m[2]=='元' else int(m[2]))
+            return datetime(year,int(m[4]),int(m[5])).date().isoformat()
+        except ValueError: pass
+    return None
+
+def enrich(item):
+    title=item['title']
+    if re.search('選定結果|選定経過|候補者の決定',title):
+        item['status']='選定結果'
+        return
+    try:
+        url=item['url']
+        if not url.startswith('https://') or url.lower().endswith('.pdf'): return
+        p=urlsplit(url)
+        robots=urllib.robotparser.RobotFileParser(p.scheme+'://'+p.netloc+'/robots.txt'); robots.read()
+        if not robots.can_fetch(AGENT,url): return
+        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':AGENT}),timeout=20) as r:
+            text=BeautifulSoup(r.read(2000000),'html.parser').get_text(' ',strip=True)
+        for m in re.finditer(r'(?:応募|申請|申込|提出|受付)(?:書類|書|期間|期限|締切|締め切り|受付|の提出|の受付){1,4}[：:　 ]*([^。]{0,160})',text):
+            dates=list(re.finditer(r'(令和\s*(?:元|\d+)年|20\d{2}年)\s*\d{1,2}月\s*\d{1,2}日',m[1]))
+            if not dates: continue
+            if len(dates)>1 and not re.search('から|～|〜|まで',m[1]): continue
+            deadline=date_in(dates[-1][0])
+            if deadline:
+                item['deadline']=deadline
+                item['evidence']='自動抽出・要原文確認：'+m[0][:180]
+                break
+        if re.search('募集を終了しました|募集は終了しました',text): item['status']='募集終了'
+        for m in re.finditer(r'指定(?:管理)?期間[：:　 ]*([^。]{0,150})',text):
+            dates=list(re.finditer(r'(令和\s*(?:元|\d+)年|20\d{2}年)\s*\d{1,2}月\s*\d{1,2}日',m[1]))
+            if len(dates)==2 and re.search('から|～|〜|まで',m[1]):
+                end=date_in(dates[-1][0])
+                if end:
+                    item['end']=end
+                    d=datetime.fromisoformat(end)-timedelta(days=180)
+                    item['forecast']=d.strftime('%Y-%m')+'頃（満了180日前の目安）'
+                    break
+    except Exception as e:
+        item['detail_error']=str(e)
+    finally: time.sleep(2)
+
 def collect():
     old=json.loads(OUT.read_text()) if OUT.exists() else {'items':[]}
     items={x['url']:x for x in old['items']}; reports=[]
@@ -24,7 +68,8 @@ def collect():
                 if not re.search('指定管理',title) or not re.search('募集|公募|選定|指定期間',title): continue
                 if len(title)<8: continue
                 previous=items.get(target,{})
-                items[target]={'town':s['town'],'title':title,'url':target,'first_seen':previous.get('first_seen',now),'last_seen':now}
+                items[target]={**previous,'town':s['town'],'title':title,'url':target,'first_seen':previous.get('first_seen',now),'last_seen':now}
+                enrich(items[target])
                 n+=1
             reports.append({'town':s['town'],'url':url,'ok':True,'count':n})
         except Exception as e: reports.append({'town':s['town'],'url':url,'ok':False,'error':str(e)})
