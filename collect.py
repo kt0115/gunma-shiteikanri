@@ -62,17 +62,37 @@ def collect():
             with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':AGENT}),timeout=25) as r:
                 soup=BeautifulSoup(r.read(),'html.parser')
             n=0
-            for a in soup.select('a[href]'):
-                title=' '.join(a.stripped_strings); target=urljoin(url,a['href']).split('#')[0]
-                if urlsplit(target).netloc!=urlsplit(url).netloc or target==url: continue
-                if not re.search('指定管理',title) or not re.search('募集|公募|選定|指定期間',title): continue
-                if len(title)<8: continue
-                previous=items.get(target,{})
-                items[target]={**previous,'town':s['town'],'title':title,'url':target,'first_seen':previous.get('first_seen',now),'last_seen':now}
-                enrich(items[target])
-                n+=1
-            reports.append({'town':s['town'],'url':url,'ok':True,'count':n})
+            pages=[(url,soup)]
+            if s.get('discovery'):
+                candidates=[]
+                for a in soup.select('a[href]'):
+                    label=' '.join(a.stripped_strings)
+                    target=urljoin(url,a['href']).split('#')[0]
+                    if urlsplit(target).netloc!=urlsplit(url).netloc or target==url or urlsplit(target).scheme!='https': continue
+                    if re.search('指定管理|入札|公募|募集情報|事業者向け|行政情報|新着情報',label) and not target.lower().endswith('.pdf'):
+                        if target not in candidates: candidates.append(target)
+                for target in candidates[:6]:
+                    if not robots.can_fetch(AGENT,target): continue
+                    try:
+                        time.sleep(2)
+                        with urllib.request.urlopen(urllib.request.Request(target,headers={'User-Agent':AGENT}),timeout=15) as r:
+                            pages.append((target,BeautifulSoup(r.read(2000000),'html.parser')))
+                    except Exception as e:
+                        reports.append({'town':s['town'],'url':target,'ok':False,'error':str(e)})
+            seen=set()
+            for page,doc in pages:
+                for a in doc.select('a[href]'):
+                    title=' '.join(a.stripped_strings); target=urljoin(page,a['href']).split('#')[0]
+                    if urlsplit(target).netloc!=urlsplit(url).netloc or target==page or target in seen: continue
+                    if not re.search('指定管理',title) or not re.search('募集|公募|選定|指定期間',title): continue
+                    if len(title)<8: continue
+                    seen.add(target)
+                    previous=items.get(target,{})
+                    items[target]={**previous,'town':s['town'],'title':title,'url':target,'first_seen':previous.get('first_seen',now),'last_seen':now}
+                    enrich(items[target])
+                    n+=1
+            reports.append({'town':s['town'],'url':url,'ok':True,'count':n,'pages_checked':len(pages),'discovery':bool(s.get('discovery'))})
         except Exception as e: reports.append({'town':s['town'],'url':url,'ok':False,'error':str(e)})
         time.sleep(2)
-    OUT.write_text(json.dumps({'updated':now,'sources':reports,'items':sorted(items.values(),key=lambda x:x['first_seen'],reverse=True)},ensure_ascii=False,indent=2))
+    OUT.write_text(json.dumps({'updated':now,'new_items':[x for x in items.values() if x.get('first_seen')==now],'sources':reports,'items':sorted(items.values(),key=lambda x:x['first_seen'],reverse=True)},ensure_ascii=False,indent=2))
 if __name__=='__main__': collect()
