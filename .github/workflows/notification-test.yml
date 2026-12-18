@@ -1,0 +1,16 @@
+name: スマートフォン通知テスト
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  notification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test notification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue create --title '【通知テスト】サーバーからの公募通知' --body '@kt0115 自動実行サーバーからの通知受信確認です。実際の公募ではありません。' --assignee kt0115
