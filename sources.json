@@ -1,6 +1,193 @@
 [
- {"town":"群馬県","url":"https://www.pref.gunma.jp/page/746638.html"},
- {"town":"群馬県","url":"https://www.pref.gunma.jp/page/12412.html"},
- {"town":"前橋市","url":"https://www.city.maebashi.gunma.jp/sangyo_business/6/4/index.html"},
- {"town":"高崎市","url":"https://www.city.takasaki.gunma.jp/page/4026.html"}
+  {
+    "town": "群馬県",
+    "url": "https://www.pref.gunma.jp/page/746638.html"
+  },
+  {
+    "town": "群馬県",
+    "url": "https://www.pref.gunma.jp/page/12412.html"
+  },
+  {
+    "town": "前橋市",
+    "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/index.html"
+  },
+  {
+    "town": "高崎市",
+    "url": "https://www.city.takasaki.gunma.jp/page/4026.html"
+  },
+  {
+    "town": "前橋市",
+    "url": "https://www.city.maebashi.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "高崎市",
+    "url": "https://www.city.takasaki.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "桐生市",
+    "url": "https://www.city.kiryu.lg.jp/",
+    "discovery": true
+  },
+  {
+    "town": "伊勢崎市",
+    "url": "https://www.city.isesaki.lg.jp/",
+    "discovery": true
+  },
+  {
+    "town": "太田市",
+    "url": "https://www.city.ota.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "沼田市",
+    "url": "https://www.city.numata.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "館林市",
+    "url": "https://www.city.tatebayashi.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "渋川市",
+    "url": "https://www.city.shibukawa.lg.jp/",
+    "discovery": true
+  },
+  {
+    "town": "藤岡市",
+    "url": "https://www.city.fujioka.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "富岡市",
+    "url": "https://www.city.tomioka.lg.jp/",
+    "discovery": true
+  },
+  {
+    "town": "安中市",
+    "url": "https://www.city.annaka.lg.jp/",
+    "discovery": true
+  },
+  {
+    "town": "みどり市",
+    "url": "https://www.city.midori.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "榛東村",
+    "url": "https://www.vill.shinto.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "吉岡町",
+    "url": "https://www.town.yoshioka.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "上野村",
+    "url": "https://www.uenomura.jp/",
+    "discovery": true
+  },
+  {
+    "town": "神流町",
+    "url": "https://www.town.kanna.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "下仁田町",
+    "url": "https://www.town.shimonita.lg.jp/",
+    "discovery": true
+  },
+  {
+    "town": "南牧村",
+    "url": "https://nanmoku.ne.jp/",
+    "discovery": true
+  },
+  {
+    "town": "甘楽町",
+    "url": "https://www.town.kanra.lg.jp/",
+    "discovery": true
+  },
+  {
+    "town": "中之条町",
+    "url": "https://www.town.nakanojo.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "長野原町",
+    "url": "https://www.town.naganohara.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "嬬恋村",
+    "url": "https://www.vill.tsumagoi.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "草津町",
+    "url": "https://www.town.kusatsu.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "高山村",
+    "url": "https://vill.takayama.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "東吾妻町",
+    "url": "https://www.town.higashiagatsuma.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "片品村",
+    "url": "https://www.vill.katashina.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "川場村",
+    "url": "https://www.vill.kawaba.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "昭和村",
+    "url": "https://www.vill.showa.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "みなかみ町",
+    "url": "https://www.town.minakami.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "玉村町",
+    "url": "https://www.town.tamamura.lg.jp/",
+    "discovery": true
+  },
+  {
+    "town": "板倉町",
+    "url": "https://www.town.itakura.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "明和町",
+    "url": "https://www.town.meiwa.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "千代田町",
+    "url": "https://www.town.chiyoda.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "大泉町",
+    "url": "https://www.town.oizumi.gunma.jp/",
+    "discovery": true
+  },
+  {
+    "town": "邑楽町",
+    "url": "https://www.town.ora.gunma.jp/",
+    "discovery": true
+  }
 ]
