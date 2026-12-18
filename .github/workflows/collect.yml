@@ -8,7 +8,8 @@ on:
     paths:
       - collect.py
       - sources.json
-      - docs/index.html
+      - docs/**
+      - send_push.py
       - .github/workflows/collect.yml
 permissions:
   contents: write
@@ -27,8 +28,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install beautifulsoup4 pypdf
-      - run: python -m py_compile collect.py
+      - run: pip install beautifulsoup4 pypdf pywebpush cairosvg
+      - run: python -m py_compile collect.py send_push.py
+      - run: cairosvg docs/icon.svg -o docs/icon.png -W 512 -H 512
       - run: python collect.py
       - name: 公募・締切・満了通知
         if: github.ref == 'refs/heads/main'
@@ -65,6 +67,7 @@ jobs:
           if events:
               body='@kt0115 自動抽出した候補です。必ず公式資料をご確認ください。\n\n'+'\n'.join('- '+v for v in events.values())
               subprocess.run(['gh','issue','create','--title','指定管理者情報 '+today.isoformat(),'--body',body,'--assignee','kt0115'],check=True)
+              Path('push-message.json').write_text(json.dumps({'title':'指定管理者情報：新着・期限のお知らせ','body':str(len(events))+'件の公募・締切・満了候補があります。アプリで確認してください。'},ensure_ascii=False))
               sent.update(events)
           state.write_text(json.dumps(sorted(sent),ensure_ascii=False))
           PY
@@ -74,6 +77,11 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/feed.json notification-state.json
           git diff --cached --quiet || (git commit -m 'Update public notices and notification state' && git push)
+      - name: Direct iPhone Web Push
+        if: github.ref == 'refs/heads/main'
+        env:
+          WEB_PUSH_CONFIG: ${{ secrets.WEB_PUSH_CONFIG }}
+        run: python send_push.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
