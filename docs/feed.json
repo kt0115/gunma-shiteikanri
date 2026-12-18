@@ -1,1 +1,80 @@
-{"updated":null,"sources":[],"items":[]}
+{
+  "updated": "2026-12-18T23:30:36.007217+09:00",
+  "sources": [
+    {
+      "town": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/746638.html",
+      "ok": true,
+      "count": 5
+    },
+    {
+      "town": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/12412.html",
+      "ok": true,
+      "count": 0
+    },
+    {
+      "town": "前橋市",
+      "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/index.html",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "town": "高崎市",
+      "url": "https://www.city.takasaki.gunma.jp/page/4026.html",
+      "ok": true,
+      "count": 0
+    }
+  ],
+  "items": [
+    {
+      "town": "群馬県",
+      "title": "県立障害者リハビリテーションセンターに係る指定管理者の候補者選定経過等について",
+      "url": "https://www.pref.gunma.jp/page/764874.html",
+      "first_seen": "2026-12-18T23:30:36.007217+09:00",
+      "last_seen": "2026-12-18T23:30:36.007217+09:00"
+    },
+    {
+      "town": "群馬県",
+      "title": "伊香保森林公園・憩の森に係る指定管理者の候補者選定経過等について",
+      "url": "https://www.pref.gunma.jp/page/764770.html",
+      "first_seen": "2026-12-18T23:30:36.007217+09:00",
+      "last_seen": "2026-12-18T23:30:36.007217+09:00"
+    },
+    {
+      "town": "群馬県",
+      "title": "群馬県馬事公苑に係る指定管理者の候補者選定経過等について",
+      "url": "https://www.pref.gunma.jp/page/766552.html",
+      "first_seen": "2026-12-18T23:30:36.007217+09:00",
+      "last_seen": "2026-12-18T23:30:36.007217+09:00"
+    },
+    {
+      "town": "群馬県",
+      "title": "群馬ヘリポートに係る指定管理者の候補者選定経過等について",
+      "url": "https://www.pref.gunma.jp/page/764883.html",
+      "first_seen": "2026-12-18T23:30:36.007217+09:00",
+      "last_seen": "2026-12-18T23:30:36.007217+09:00"
+    },
+    {
+      "town": "群馬県",
+      "title": "金山総合公園に係る指定管理者の候補者選定経過等について",
+      "url": "https://www.pref.gunma.jp/page/764158.html",
+      "first_seen": "2026-12-18T23:30:36.007217+09:00",
+      "last_seen": "2026-12-18T23:30:36.007217+09:00"
+    },
+    {
+      "town": "前橋市",
+      "title": "市営立体駐車場の指定管理者を募集",
+      "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/46062.html",
+      "first_seen": "2026-12-18T23:30:36.007217+09:00",
+      "last_seen": "2026-12-18T23:30:36.007217+09:00"
+    },
+    {
+      "town": "前橋市",
+      "title": "【公募】ジョブセンターまえばしの指定管理者を募集します",
+      "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/49908.html",
+      "first_seen": "2026-12-18T23:30:36.007217+09:00",
+      "last_seen": "2026-12-18T23:30:36.007217+09:00"
+    }
+  ]
+}
