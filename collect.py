@@ -1,0 +1,33 @@
+import json, re, time, urllib.request, urllib.robotparser
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from urllib.parse import urljoin,urlsplit
+from bs4 import BeautifulSoup
+ROOT=Path(__file__).parent
+OUT=ROOT/'docs'/'feed.json'
+AGENT='GunmaPublicNoticeMonitor/1.0'
+def collect():
+    old=json.loads(OUT.read_text()) if OUT.exists() else {'items':[]}
+    items={x['url']:x for x in old['items']}; reports=[]
+    now=datetime.now(timezone(timedelta(hours=9))).isoformat()
+    for s in json.loads((ROOT/'sources.json').read_text()):
+        url=s['url']; origin='{0.scheme}://{0.netloc}'.format(urlsplit(url))
+        try:
+            robots=urllib.robotparser.RobotFileParser(origin+'/robots.txt'); robots.read()
+            if not robots.can_fetch(AGENT,url): raise RuntimeError('robots.txt により収集不可')
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':AGENT}),timeout=25) as r:
+                soup=BeautifulSoup(r.read(),'html.parser')
+            n=0
+            for a in soup.select('a[href]'):
+                title=' '.join(a.stripped_strings); target=urljoin(url,a['href']).split('#')[0]
+                if urlsplit(target).netloc!=urlsplit(url).netloc or target==url: continue
+                if not re.search('指定管理',title) or not re.search('募集|公募|選定|指定期間',title): continue
+                if len(title)<8: continue
+                previous=items.get(target,{})
+                items[target]={'town':s['town'],'title':title,'url':target,'first_seen':previous.get('first_seen',now),'last_seen':now}
+                n+=1
+            reports.append({'town':s['town'],'url':url,'ok':True,'count':n})
+        except Exception as e: reports.append({'town':s['town'],'url':url,'ok':False,'error':str(e)})
+        time.sleep(2)
+    OUT.write_text(json.dumps({'updated':now,'sources':reports,'items':sorted(items.values(),key=lambda x:x['first_seen'],reverse=True)},ensure_ascii=False,indent=2))
+if __name__=='__main__': collect()
