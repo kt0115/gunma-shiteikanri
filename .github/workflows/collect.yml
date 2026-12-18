@@ -22,13 +22,7 @@ jobs:
       - run: pip install beautifulsoup4 pypdf
       - run: python -m py_compile collect.py
       - run: python collect.py
-      - if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/feed.json
-          git diff --cached --quiet || (git commit -m 'Update public notices' && git push)
-      - name: 新着公募のお知らせ
+      - name: 公募・締切・満了通知
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,13 +30,43 @@ jobs:
         run: |
           python - <<'PY'
           import json, subprocess
+          from datetime import date, datetime, timezone, timedelta
           from pathlib import Path
           f=json.loads(Path('docs/feed.json').read_text())
-          new=[x for x in f.get('new_items',[]) if x.get('status')!='選定結果' and not x.get('status')=='募集終了']
-          if new:
-              body='自動検出した公募候補です。募集状況・締切は公式資料で確認してください。\n\n'+'\n'.join('- '+x['town']+'：'+x['title']+' '+x['url'] for x in new)
-              subprocess.run(['gh','issue','create','--title','新着指定管理者公募候補 '+f['updated'][:10],'--body',body,'--assignee','kt0115'],check=True)
+          state=Path('notification-state.json')
+          sent=set(json.loads(state.read_text())) if state.exists() else set()
+          today=datetime.now(timezone(timedelta(hours=9))).date()
+          events={}
+          for x in f['items']:
+              if x.get('status') in ('選定結果','募集終了'): continue
+              if any(k in x['title'] for k in ('選定結果','選定経過','候補者の決定')): continue
+              def add(kind, stamp):
+                  key=x['url']+'|'+kind+'|'+stamp
+                  if key not in sent: events[key]=kind+'：'+x['town']+' '+x['title']+' '+x['url']
+              deadline=None
+              try: deadline=date.fromisoformat(x.get('deadline') or '')
+              except ValueError: pass
+              if x.get('first_seen','')[:10]==today.isoformat() and (deadline is None or deadline>=today):
+                  add('新着公募候補',x.get('first_seen',''))
+              if deadline:
+                  remaining=(deadline-today).days
+                  if remaining in (30,7,1): add('応募締切まで'+str(remaining)+'日（要確認）',deadline.isoformat())
+              try:
+                  end=date.fromisoformat(x.get('end') or '')
+                  if (end-today).days in (180,90,30): add('指定期間満了候補（要確認）',end.isoformat()+'|'+str((end-today).days))
+              except ValueError: pass
+          if events:
+              body='@kt0115 自動抽出した候補です。必ず公式資料をご確認ください。\n\n'+'\n'.join('- '+v for v in events.values())
+              subprocess.run(['gh','issue','create','--title','指定管理者情報 '+today.isoformat(),'--body',body,'--assignee','kt0115'],check=True)
+              sent.update(events)
+          state.write_text(json.dumps(sorted(sent),ensure_ascii=False))
           PY
+      - if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/feed.json notification-state.json
+          git diff --cached --quiet || (git commit -m 'Update public notices and notification state' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
