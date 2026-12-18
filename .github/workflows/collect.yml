@@ -3,6 +3,13 @@ on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - collect.py
+      - sources.json
+      - docs/index.html
+      - .github/workflows/collect.yml
 permissions:
   contents: write
   issues: write
@@ -14,6 +21,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,17 +46,16 @@ jobs:
           today=datetime.now(timezone(timedelta(hours=9))).date()
           events={}
           for x in f['items']:
-              if x.get('status') in ('選定結果','募集終了'): continue
-              if any(k in x['title'] for k in ('選定結果','選定経過','候補者の決定')): continue
+              closed=x.get('status') in ('選定結果','募集終了') or any(k in x['title'] for k in ('選定結果','選定経過','候補者の決定'))
               def add(kind, stamp):
                   key=x['url']+'|'+kind+'|'+stamp
                   if key not in sent: events[key]=kind+'：'+x['town']+' '+x['title']+' '+x['url']
               deadline=None
               try: deadline=date.fromisoformat(x.get('deadline') or '')
               except ValueError: pass
-              if x.get('first_seen','')[:10]==today.isoformat() and (deadline is None or deadline>=today):
+              if not closed and x.get('first_seen','')[:10]==today.isoformat() and (deadline is None or deadline>=today):
                   add('新着公募候補',x.get('first_seen',''))
-              if deadline:
+              if deadline and not closed:
                   remaining=(deadline-today).days
                   if remaining in (30,7,1): add('応募締切まで'+str(remaining)+'日（要確認）',deadline.isoformat())
               try:
