@@ -1,6 +1,26 @@
 {
-  "updated": "2026-12-20T09:20:26.171213+09:00",
-  "new_items": [],
+  "updated": "2026-12-21T09:39:23.644372+09:00",
+  "new_items": [
+    {
+      "town": "安中市",
+      "title": "第２回市農産物直売所（まゆっ娘）の指定管理者を再公募します",
+      "url": "https://www.city.annaka.lg.jp/page/11080.html",
+      "first_seen": "2026-12-21T09:39:23.644372+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
+      "deadline": "2027-01-20",
+      "evidence": "自動抽出・要原文確認：申請書様式集 [Wordファイル/164KB] 指定管理者仕様書 [Wordファイル/45KB] 【応募受付期間】 ●期間:令和8年12月21日(月曜日)〜令和9年1月20日(水曜日)まで(必着) (土曜日、日曜日及び祝日を除く) ●受付時間:午前8時30分~午後5時15分まで 【問い合わせ】 農林課農政係(内線2611) ",
+      "evidence_url": "https://www.city.annaka.lg.jp/page/11080.html",
+      "end": "2030-03-31",
+      "forecast": "2029-10頃（満了180日前の目安）"
+    },
+    {
+      "town": "安中市",
+      "title": "指定管理者募集要項 [Wordファイル／36KB]",
+      "url": "https://www.city.annaka.lg.jp/uploaded/attachment/23898.docx",
+      "first_seen": "2026-12-21T09:39:23.644372+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
+    }
+  ],
   "sources": [
     {
       "town": "群馬県",
@@ -44,10 +64,16 @@
     },
     {
       "town": "高崎市",
+      "url": "https://www.city.takasaki.gunma.jp/soshiki/list1-1.html",
+      "ok": false,
+      "error": "Remote end closed connection without response"
+    },
+    {
+      "town": "高崎市",
       "url": "https://www.city.takasaki.gunma.jp/",
       "ok": true,
       "count": 0,
-      "pages_checked": 3,
+      "pages_checked": 2,
       "discovery": true
     },
     {
@@ -116,8 +142,8 @@
       "town": "安中市",
       "url": "https://www.city.annaka.lg.jp/",
       "ok": true,
-      "count": 0,
-      "pages_checked": 5,
+      "count": 2,
+      "pages_checked": 6,
       "discovery": true
     },
     {
@@ -313,25 +339,44 @@
   ],
   "items": [
     {
+      "town": "安中市",
+      "title": "第２回市農産物直売所（まゆっ娘）の指定管理者を再公募します",
+      "url": "https://www.city.annaka.lg.jp/page/11080.html",
+      "first_seen": "2026-12-21T09:39:23.644372+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
+      "deadline": "2027-01-20",
+      "evidence": "自動抽出・要原文確認：申請書様式集 [Wordファイル/164KB] 指定管理者仕様書 [Wordファイル/45KB] 【応募受付期間】 ●期間:令和8年12月21日(月曜日)〜令和9年1月20日(水曜日)まで(必着) (土曜日、日曜日及び祝日を除く) ●受付時間:午前8時30分~午後5時15分まで 【問い合わせ】 農林課農政係(内線2611) ",
+      "evidence_url": "https://www.city.annaka.lg.jp/page/11080.html",
+      "end": "2030-03-31",
+      "forecast": "2029-10頃（満了180日前の目安）"
+    },
+    {
+      "town": "安中市",
+      "title": "指定管理者募集要項 [Wordファイル／36KB]",
+      "url": "https://www.city.annaka.lg.jp/uploaded/attachment/23898.docx",
+      "first_seen": "2026-12-21T09:39:23.644372+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
+    },
+    {
       "town": "桐生市",
       "title": "指定管理者の募集",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1009983/index.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（桐生市南公園）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1015151.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "桐生市南公園の指定管理者の募集",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1009983/1019148.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "deadline": "2026-08-10",
       "evidence": "自動抽出・要原文確認：受付期間 令和8年8月10日(月曜日)から8月27日(木曜日)まで 提出方法 Eメールで「質問書(様式7)」を都市整備部公園緑地課にお送りください",
       "evidence_url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1009983/1019148.html",
@@ -343,14 +388,14 @@
       "title": "指定管理者の選定状況",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/index.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（桐生市新里温水プール）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1003230.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "end": "2030-03-31",
       "forecast": "2029-10頃（満了180日前の目安）"
     },
@@ -359,7 +404,7 @@
       "title": "指定管理者の選定状況（梅田ふるさとセンター）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1005601.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "end": "2029-03-31",
       "forecast": "2028-10頃（満了180日前の目安）"
     },
@@ -368,56 +413,56 @@
       "title": "指定管理者の選定状況（桐生市職業訓練センター）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1005613.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（吾妻公園及び水道山公園）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1015150.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（桐生が岡遊園地）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1015149.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（桐生市市民文化会館）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1015237.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（桐生市民活動推進センター）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1005612.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（桐生市総合福祉センター）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1011174.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（桐生市立点字図書館）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1011175.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（桐生広域林業会館）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1005600.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "end": "2026-03-31",
       "forecast": "2025-10頃（満了180日前の目安）"
     },
@@ -426,7 +471,7 @@
       "title": "指定管理者の選定状況（桐生市黒保根町生産物直売所）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1005606.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "end": "2031-03-31",
       "forecast": "2030-10頃（満了180日前の目安）"
     },
@@ -435,7 +480,7 @@
       "title": "指定管理者の選定状況（桐生市利平茶屋森林公園）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1022171.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "end": "2031-03-31",
       "forecast": "2030-10頃（満了180日前の目安）"
     },
@@ -444,7 +489,7 @@
       "title": "指定管理者の選定状況（桐生市花見ヶ原森林公園）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1022172.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "end": "2031-03-31",
       "forecast": "2030-10頃（満了180日前の目安）"
     },
@@ -453,21 +498,21 @@
       "title": "指定管理者の選定状況（桐生市黒保根高齢者生活支援施設）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1012322.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の選定状況（桐生市体育施設）",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/1005553.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "中之条町",
       "title": "「野反湖キャンプ場」及び「野反湖展望台兼案内所」の2つの施設を管理していただく指定管理者を募集します。",
       "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/14062.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "deadline": "2026-10-06",
       "evidence": "自動抽出・要原文確認：提出期限は、令和8年10月6日(火)とする",
       "evidence_url": "https://www.town.nakanojo.gunma.jp/uploaded/life/14062_26209_misc.pdf"
@@ -477,21 +522,21 @@
       "title": "指定管理者の募集状況",
       "url": "https://www.town.minakami.gunma.jp/industry/07shiteikanri/2024-1216-1538-71.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "みなかみ町",
       "title": "指定管理者選定委員会設置要綱",
       "url": "https://www.town.minakami.gunma.jp/industry/07shiteikanri/files/2024_shiteikanrisyseido_youkou.pdf",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "群馬県",
       "title": "県立障害者リハビリテーションセンターに係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764874.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "status": "選定結果"
     },
     {
@@ -499,7 +544,7 @@
       "title": "伊香保森林公園・憩の森に係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764770.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "status": "選定結果"
     },
     {
@@ -507,7 +552,7 @@
       "title": "群馬県馬事公苑に係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/766552.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "status": "選定結果"
     },
     {
@@ -515,7 +560,7 @@
       "title": "群馬ヘリポートに係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764883.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "status": "選定結果"
     },
     {
@@ -523,7 +568,7 @@
       "title": "金山総合公園に係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764158.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "status": "選定結果"
     },
     {
@@ -531,14 +576,14 @@
       "title": "市営立体駐車場の指定管理者を募集",
       "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/46062.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00"
+      "last_seen": "2026-12-21T09:39:23.644372+09:00"
     },
     {
       "town": "前橋市",
       "title": "【公募】ジョブセンターまえばしの指定管理者を募集します",
       "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/49908.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-20T09:20:26.171213+09:00",
+      "last_seen": "2026-12-21T09:39:23.644372+09:00",
       "deadline": "2026-08-14",
       "evidence": "自動抽出・要原文確認：受付期間】令和8年8月3日から令和8年8月14日 【申込方法】現地説明会参加申込書に必要事項を記入の上、受付期間内に電子メール(kougyou@city.maebashi.gunma.jp)により送付してください",
       "evidence_url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/49908.html",
