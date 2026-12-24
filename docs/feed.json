@@ -1,27 +1,6 @@
 {
-  "updated": "2026-12-23T09:28:58.644351+09:00",
-  "new_items": [
-    {
-      "town": "みどり市",
-      "title": "小平の里及び浅原体験村指定管理者公募型プロポーザルの実施（※本案件の公募・審査は終了しました）",
-      "url": "https://www.city.midori.gunma.jp/sangyou/1001649/1001806/1008754.html",
-      "first_seen": "2026-12-23T09:28:58.644351+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
-      "deadline": "2025-09-25",
-      "evidence": "自動抽出・要原文確認：受付期間 \n令和7年8月25日(月)から \n   令和7年9月5日(金)まで \n現地見学会 令和7年9月9日(火) \n質問の受付期間 \n令和7年8月25日(月)から \n   令和7年9月11日(木)まで \n質問の回答日 令和7年9月18日(木) \n公募参加表明期間 \n令和7年8月25日(月)から \n   令和7年9月25日(木)",
-      "evidence_url": "https://www.city.midori.gunma.jp/_res/projects/default_project/_page_/001/008/754/1_1youkou_2.pdf"
-    },
-    {
-      "town": "みどり市",
-      "title": "浅原体験村及び小平の里指定管理者等公募に関するサウンディング型市場調査",
-      "url": "https://www.city.midori.gunma.jp/sangyou/1001649/1001806/1007397.html",
-      "first_seen": "2026-12-23T09:28:58.644351+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
-      "deadline": "2025-06-12",
-      "evidence": "自動抽出・要原文確認：申込期限 令和7年5月16日(金曜) 現地見学会・説明会の開催 令和7年6月2日(月曜) 個別対話(サウンディング)参加申込期限 令和7年6月5日(木曜)まで 個別対話(サウンディング)実施日時及び場所の連絡 令和7年6月12日(木曜)~6月13日(金曜) 個別対話(サウンディング)の実施 令和7年6月下旬(予定) 実施結果概要",
-      "evidence_url": "https://www.city.midori.gunma.jp/sangyou/1001649/1001806/1007397.html"
-    }
-  ],
+  "updated": "2026-12-24T09:31:40.864704+09:00",
+  "new_items": [],
   "sources": [
     {
       "town": "群馬県",
@@ -238,10 +217,8 @@
     {
       "town": "高山村",
       "url": "https://vill.takayama.gunma.jp/",
-      "ok": true,
-      "count": 0,
-      "pages_checked": 1,
-      "discovery": true
+      "ok": false,
+      "error": "<urlopen error [Errno 110] Connection timed out>"
     },
     {
       "town": "東吾妻町",
@@ -256,7 +233,7 @@
       "url": "https://www.vill.katashina.gunma.jp/",
       "ok": true,
       "count": 0,
-      "pages_checked": 4,
+      "pages_checked": 3,
       "discovery": true
     },
     {
@@ -338,7 +315,7 @@
       "title": "小平の里及び浅原体験村指定管理者公募型プロポーザルの実施（※本案件の公募・審査は終了しました）",
       "url": "https://www.city.midori.gunma.jp/sangyou/1001649/1001806/1008754.html",
       "first_seen": "2026-12-23T09:28:58.644351+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "deadline": "2025-09-25",
       "evidence": "自動抽出・要原文確認：受付期間 \n令和7年8月25日(月)から \n   令和7年9月5日(金)まで \n現地見学会 令和7年9月9日(火) \n質問の受付期間 \n令和7年8月25日(月)から \n   令和7年9月11日(木)まで \n質問の回答日 令和7年9月18日(木) \n公募参加表明期間 \n令和7年8月25日(月)から \n   令和7年9月25日(木)",
       "evidence_url": "https://www.city.midori.gunma.jp/_res/projects/default_project/_page_/001/008/754/1_1youkou_2.pdf"
@@ -348,7 +325,7 @@
       "title": "浅原体験村及び小平の里指定管理者等公募に関するサウンディング型市場調査",
       "url": "https://www.city.midori.gunma.jp/sangyou/1001649/1001806/1007397.html",
       "first_seen": "2026-12-23T09:28:58.644351+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "deadline": "2025-06-12",
       "evidence": "自動抽出・要原文確認：申込期限 令和7年5月16日(金曜) 現地見学会・説明会の開催 令和7年6月2日(月曜) 個別対話(サウンディング)参加申込期限 令和7年6月5日(木曜)まで 個別対話(サウンディング)実施日時及び場所の連絡 令和7年6月12日(木曜)~6月13日(金曜) 個別対話(サウンディング)の実施 令和7年6月下旬(予定) 実施結果概要",
       "evidence_url": "https://www.city.midori.gunma.jp/sangyou/1001649/1001806/1007397.html"
@@ -358,7 +335,7 @@
       "title": "市農産物直売所（まゆっ娘）の指定管理者を再公募します",
       "url": "https://www.city.annaka.lg.jp/page/11080.html",
       "first_seen": "2026-12-21T09:39:23.644372+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "deadline": "2027-01-20",
       "evidence": "自動抽出・要原文確認：申請書様式集 [Wordファイル/164KB] 指定管理者仕様書 [Wordファイル/45KB] 【応募受付期間】 ●期間:令和8年12月21日(月曜日)〜令和9年1月20日(水曜日)まで(必着) 土曜日、日曜日、祝日及び年末年始(12月29日から翌年1月3日)を除く ●受付時間:午前8時30分~午後5時15分まで 【問い合",
       "evidence_url": "https://www.city.annaka.lg.jp/page/11080.html",
@@ -370,14 +347,14 @@
       "title": "指定管理者募集要項 [Wordファイル／36KB]",
       "url": "https://www.city.annaka.lg.jp/uploaded/attachment/23898.docx",
       "first_seen": "2026-12-21T09:39:23.644372+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00"
+      "last_seen": "2026-12-24T09:31:40.864704+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の募集",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1009983/index.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00"
+      "last_seen": "2026-12-24T09:31:40.864704+09:00"
     },
     {
       "town": "桐生市",
@@ -391,7 +368,7 @@
       "title": "桐生市南公園の指定管理者の募集",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1009983/1019148.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "deadline": "2026-08-10",
       "evidence": "自動抽出・要原文確認：受付期間 令和8年8月10日(月曜日)から8月27日(木曜日)まで 提出方法 Eメールで「質問書(様式7)」を都市整備部公園緑地課にお送りください",
       "evidence_url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1009983/1019148.html",
@@ -403,7 +380,7 @@
       "title": "指定管理者の選定状況",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/index.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00"
+      "last_seen": "2026-12-24T09:31:40.864704+09:00"
     },
     {
       "town": "桐生市",
@@ -527,7 +504,7 @@
       "title": "「野反湖キャンプ場」及び「野反湖展望台兼案内所」の2つの施設を管理していただく指定管理者を募集します。",
       "url": "https://www.town.nakanojo.gunma.jp/soshiki/12/14062.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "deadline": "2026-10-06",
       "evidence": "自動抽出・要原文確認：提出期限は、令和8年10月6日(火)とする",
       "evidence_url": "https://www.town.nakanojo.gunma.jp/uploaded/life/14062_26209_misc.pdf"
@@ -537,21 +514,21 @@
       "title": "指定管理者の募集状況",
       "url": "https://www.town.minakami.gunma.jp/industry/07shiteikanri/2024-1216-1538-71.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00"
+      "last_seen": "2026-12-24T09:31:40.864704+09:00"
     },
     {
       "town": "みなかみ町",
       "title": "指定管理者選定委員会設置要綱",
       "url": "https://www.town.minakami.gunma.jp/industry/07shiteikanri/files/2024_shiteikanrisyseido_youkou.pdf",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00"
+      "last_seen": "2026-12-24T09:31:40.864704+09:00"
     },
     {
       "town": "群馬県",
       "title": "県立障害者リハビリテーションセンターに係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764874.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "status": "選定結果"
     },
     {
@@ -559,7 +536,7 @@
       "title": "伊香保森林公園・憩の森に係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764770.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "status": "選定結果"
     },
     {
@@ -567,7 +544,7 @@
       "title": "群馬県馬事公苑に係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/766552.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "status": "選定結果"
     },
     {
@@ -575,7 +552,7 @@
       "title": "群馬ヘリポートに係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764883.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "status": "選定結果"
     },
     {
@@ -583,7 +560,7 @@
       "title": "金山総合公園に係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764158.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "status": "選定結果"
     },
     {
@@ -591,14 +568,14 @@
       "title": "市営立体駐車場の指定管理者を募集",
       "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/46062.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00"
+      "last_seen": "2026-12-24T09:31:40.864704+09:00"
     },
     {
       "town": "前橋市",
       "title": "【公募】ジョブセンターまえばしの指定管理者を募集します",
       "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/49908.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-23T09:28:58.644351+09:00",
+      "last_seen": "2026-12-24T09:31:40.864704+09:00",
       "deadline": "2026-08-14",
       "evidence": "自動抽出・要原文確認：受付期間】令和8年8月3日から令和8年8月14日 【申込方法】現地説明会参加申込書に必要事項を記入の上、受付期間内に電子メール(kougyou@city.maebashi.gunma.jp)により送付してください",
       "evidence_url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/49908.html",
