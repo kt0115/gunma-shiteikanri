@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T09:30:40.782465+09:00",
+  "updated": "2027-01-01T09:32:02.153571+09:00",
   "new_items": [],
   "sources": [
     {
@@ -95,7 +95,7 @@
       "url": "https://www.city.shibukawa.lg.jp/",
       "ok": true,
       "count": 0,
-      "pages_checked": 6,
+      "pages_checked": 5,
       "discovery": true
     },
     {
@@ -186,7 +186,7 @@
       "town": "中之条町",
       "url": "https://www.town.nakanojo.gunma.jp/",
       "ok": true,
-      "count": 1,
+      "count": 0,
       "pages_checked": 4,
       "discovery": true
     },
@@ -218,8 +218,8 @@
       "town": "高山村",
       "url": "https://vill.takayama.gunma.jp/",
       "ok": true,
-      "count": 1,
-      "pages_checked": 2,
+      "count": 0,
+      "pages_checked": 1,
       "discovery": true
     },
     {
@@ -361,7 +361,7 @@
       "title": "市農産物直売所（まゆっ娘）の指定管理者を再公募します",
       "url": "https://www.city.annaka.lg.jp/page/11080.html",
       "first_seen": "2026-12-21T09:39:23.644372+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00",
+      "last_seen": "2027-01-01T09:32:02.153571+09:00",
       "deadline": "2027-01-20",
       "evidence": "自動抽出・要原文確認：申請書様式集 [Wordファイル/164KB] 指定管理者仕様書 [Wordファイル/45KB] 【応募受付期間】 ●期間:令和8年12月21日(月曜日)〜令和9年1月20日(水曜日)まで(必着) 土曜日、日曜日、祝日及び年末年始(12月29日から翌年1月3日)を除く ●受付時間:午前8時30分~午後5時15分まで 【問い合",
       "evidence_url": "https://www.city.annaka.lg.jp/page/11080.html",
@@ -373,14 +373,14 @@
       "title": "指定管理者募集要項 [Wordファイル／36KB]",
       "url": "https://www.city.annaka.lg.jp/uploaded/attachment/23898.docx",
       "first_seen": "2026-12-21T09:39:23.644372+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00"
+      "last_seen": "2027-01-01T09:32:02.153571+09:00"
     },
     {
       "town": "桐生市",
       "title": "指定管理者の募集",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1009983/index.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00"
+      "last_seen": "2027-01-01T09:32:02.153571+09:00"
     },
     {
       "town": "桐生市",
@@ -394,7 +394,7 @@
       "title": "桐生市南公園の指定管理者の募集",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1009983/1019148.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00",
+      "last_seen": "2027-01-01T09:32:02.153571+09:00",
       "deadline": "2026-08-10",
       "evidence": "自動抽出・要原文確認：受付期間 令和8年8月10日(月曜日)から8月27日(木曜日)まで 提出方法 Eメールで「質問書(様式7)」を都市整備部公園緑地課にお送りください",
       "evidence_url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1009983/1019148.html",
@@ -406,7 +406,7 @@
       "title": "指定管理者の選定状況",
       "url": "https://www.city.kiryu.lg.jp/shisei/gyouseiseido/shiteikanri/1018150/index.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00"
+      "last_seen": "2027-01-01T09:32:02.153571+09:00"
     },
     {
       "town": "桐生市",
@@ -540,21 +540,21 @@
       "title": "指定管理者の募集状況",
       "url": "https://www.town.minakami.gunma.jp/industry/07shiteikanri/2024-1216-1538-71.html",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00"
+      "last_seen": "2027-01-01T09:32:02.153571+09:00"
     },
     {
       "town": "みなかみ町",
       "title": "指定管理者選定委員会設置要綱",
       "url": "https://www.town.minakami.gunma.jp/industry/07shiteikanri/files/2024_shiteikanrisyseido_youkou.pdf",
       "first_seen": "2026-12-19T00:24:32.811606+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00"
+      "last_seen": "2027-01-01T09:32:02.153571+09:00"
     },
     {
       "town": "群馬県",
       "title": "県立障害者リハビリテーションセンターに係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764874.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00",
+      "last_seen": "2027-01-01T09:32:02.153571+09:00",
       "status": "選定結果"
     },
     {
@@ -562,7 +562,7 @@
       "title": "伊香保森林公園・憩の森に係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764770.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00",
+      "last_seen": "2027-01-01T09:32:02.153571+09:00",
       "status": "選定結果"
     },
     {
@@ -570,7 +570,7 @@
       "title": "群馬県馬事公苑に係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/766552.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00",
+      "last_seen": "2027-01-01T09:32:02.153571+09:00",
       "status": "選定結果"
     },
     {
@@ -578,7 +578,7 @@
       "title": "群馬ヘリポートに係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764883.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00",
+      "last_seen": "2027-01-01T09:32:02.153571+09:00",
       "status": "選定結果"
     },
     {
@@ -586,7 +586,7 @@
       "title": "金山総合公園に係る指定管理者の候補者選定経過等について",
       "url": "https://www.pref.gunma.jp/page/764158.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00",
+      "last_seen": "2027-01-01T09:32:02.153571+09:00",
       "status": "選定結果"
     },
     {
@@ -594,14 +594,14 @@
       "title": "市営立体駐車場の指定管理者を募集",
       "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/46062.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00"
+      "last_seen": "2027-01-01T09:32:02.153571+09:00"
     },
     {
       "town": "前橋市",
       "title": "【公募】ジョブセンターまえばしの指定管理者を募集します",
       "url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/49908.html",
       "first_seen": "2026-12-18T23:30:36.007217+09:00",
-      "last_seen": "2026-12-31T09:30:40.782465+09:00",
+      "last_seen": "2027-01-01T09:32:02.153571+09:00",
       "deadline": "2026-08-14",
       "evidence": "自動抽出・要原文確認：受付期間】令和8年8月3日から令和8年8月14日 【申込方法】現地説明会参加申込書に必要事項を記入の上、受付期間内に電子メール(kougyou@city.maebashi.gunma.jp)により送付してください",
       "evidence_url": "https://www.city.maebashi.gunma.jp/sangyo_business/6/4/49908.html",
